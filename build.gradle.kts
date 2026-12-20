@@ -50,11 +50,3 @@ tasks.named<JavaExec>("run") {
     systemProperty("example.library", exampleLibrary.absolutePath)
     jvmArgs(nativeAccess)
 }
-
-tasks.withType<JavaExec>().configureEach {
-    jvmArgs("--enable-native-access=ALL-UNNAMED")
-}
-
-tasks.withType<Test>().configureEach {
-    jvmArgs("--enable-native-access=ALL-UNNAMED")
-}

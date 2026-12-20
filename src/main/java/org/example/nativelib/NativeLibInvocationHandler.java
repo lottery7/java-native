@@ -1,11 +1,14 @@
-package org.example;
+package org.example.nativelib;
+
+import org.example.nativelib.annotation.NativeName;
+import org.example.nativelib.exception.NativeFunctionNotFoundException;
+import org.example.nativelib.exception.UnsupportedNativeTypeException;
 
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.Linker;
 import java.lang.foreign.SymbolLookup;
 import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodType;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.util.Arrays;
@@ -13,7 +16,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-public class NativeLibInvocationHandler implements InvocationHandler {
+class NativeLibInvocationHandler implements InvocationHandler {
     private static final Map<Class<?>, ValueLayout> LAYOUT_MAP = Map.of(
             int.class, ValueLayout.JAVA_INT,
             long.class, ValueLayout.JAVA_LONG,
@@ -22,11 +25,10 @@ public class NativeLibInvocationHandler implements InvocationHandler {
     );
 
     private static ValueLayout toLayout(Class<?> type) {
-        var primitiveType = MethodType.methodType(type)
-                .unwrap()
-                .returnType();
-        var layout = LAYOUT_MAP.get(primitiveType);
-        if (layout == null) throw new IllegalArgumentException(String.format("%s is not supported", type));
+        var layout = LAYOUT_MAP.get(type);
+        if (layout == null) {
+            throw new UnsupportedNativeTypeException(type);
+        }
         return layout;
     }
 

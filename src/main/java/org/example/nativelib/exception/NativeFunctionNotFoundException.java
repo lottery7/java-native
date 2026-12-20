@@ -1,7 +1,7 @@
-package org.example;
+package org.example.nativelib.exception;
 
 public class NativeFunctionNotFoundException extends RuntimeException {
     public NativeFunctionNotFoundException(String funcName) {
-        super("Can't find native function: " + funcName);
+        super("Cannot find native function: " + funcName);
     }
 }
