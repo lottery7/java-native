@@ -21,7 +21,11 @@ dependencies {
 }
 
 val exampleSource = file("src/test/native/example.c")
-val exampleLibrary = layout.buildDirectory.file("native/${System.mapLibraryName("example")}").get().asFile
+val exampleLibrary =
+    layout.buildDirectory
+        .file("native/${System.mapLibraryName("example")}")
+        .get()
+        .asFile
 val nativeAccess = "--enable-native-access=ALL-UNNAMED"
 
 val buildExample by tasks.registering(Exec::class) {
